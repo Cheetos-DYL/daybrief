@@ -2,15 +2,15 @@
 
 A small, English-language daily workspace prototype for schedule review, inbox triage, meeting preparation, and briefings.
 
-## Run
+## Run locally
 
-Open `index.html` in a browser, or serve this directory locally:
+Serve the directory so the preview image and relative app link resolve correctly:
 
 ```sh
 python3 -m http.server 8078
 ```
 
-Then visit <http://localhost:8078>.
+Then open <http://localhost:8078> for the English product introduction or <http://localhost:8078/app/> for the interactive demo workspace.
 
 ## Demo behavior
 

@@ -170,10 +170,24 @@ The gallery exposes human and model outputs for real briefs.[4]
 
 The NovaraAI case is a human designer reference, not a Gestalt output, and is only a separate example of a restrained editorial hero.[5]
 
+## Introduction page — Explain
+
+- **Audience:** people evaluating a lightweight workday workspace. **Surface:** public product landing page at `/`; the working app remains at `/app/`.
+- **Promise:** “A clearer view of your workday.” Explain schedule, inbox triage, and meeting prep without promising AI or live Google sync.
+- **Flow:** compact public navigation → centered headline and short explanation → real screenshot of the current demo app → three task-oriented feature explanations → one repeated CTA into the demo → plainly stated demo limitations.
+- **Reference transfer:** the supplied Elyos page uses a high-contrast, spacious hero, one strong action, and a product-capability section before a final CTA. Borrow the conversion sequence only. Keep Daybrief’s warm paper/ink/blue tokens; do not copy Elyos’s black/orange palette, wordmark, copy, or assets.
+- **Product preview:** use `assets/workspace-preview.png`, captured from the actual Daybrief demo. Keep it inside a quiet browser-like frame; no fabricated interface or results. The sample-data disclaimer remains visible on the app itself and is repeated next to the CTA.
+- **Testable rules:** at 1440px the hero text stays centered and the preview is at most 1160px wide; at 375px all page content fits the viewport without horizontal scrolling; all demo links land on `/app/`; feature sections name only capabilities already present in the app; page includes no testimonials, customer logos, metrics, or claims of live integrations.
+
+## Reference findings
+
+The supplied Elyos demo page places a concise centered promise and single CTA above a capabilities section and a closing CTA. Its observed visual system is black, white, and orange; Daybrief borrows the page flow only and uses its own warm neutral, ink, and blue palette.
+
 ## Evidence and limits
 
-- Live Gestalt AI page capture: REA evidence `ev_a5abe2ee2494455cb3973ea0cf9e58556c6a584a51cc36cc9505308b3c4a43d2`.
-- Capture included rendered screenshot, DOM, accessibility, URL, and history at 1440×960; completeness was reported as complete. Network bodies were not captured, and the evidence notes that event receipt order does not prove causal order. The visual analysis is limited to the public page and benchmark materials inspected; it does not establish how the model itself is trained or perform an independent benchmark.
+- Elyos page reviewed at `https://elyos.ai/book-a-demo-google-ads` with rendered browser inspection (1440px viewport); reference content and link structure were extracted from the public page. Its account-specific analytics parameters were not needed.
+- REA could not attach to the supplied browser’s CDP endpoint; the page was inspected through the rendered browser and DOM instead.
+- The Daybrief product preview is an actual screenshot of its deployed demo. It displays sample content, not a customer's data.
 
 ## Sources
 
