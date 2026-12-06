@@ -125,8 +125,8 @@ Use one sans-serif family throughout the operational app. Create hierarchy throu
 
 ## Layout
 
-- **App — Operate:** preserve the existing sidebar and mobile bottom navigation. Make the day timeline and the messages requiring attention the dominant content. Show secondary counts inline or as a compact summary, not four equally weighted KPI cards. Use alignment and thin rules to group schedule rows and inbox items; use a filled surface only when it represents a genuinely separate working area.
-- **Introduction page — Explain:** build later, after the app is restyled. Use one clear product statement, one real screenshot of the current app, a short explanation of schedule/inbox/meeting prep, and one primary route into the product. Do not invent testimonials, outcome metrics, or integrations that are not live.
+- **App — Operate:** preserve the sidebar and mobile bottom navigation. Make today's schedule, due-today priority tasks, and messages requiring attention easy to scan. Show secondary counts inline or as a compact summary, not four equally weighted KPI cards. Use alignment and thin rules to group rows; use a filled surface only when it represents a genuinely separate working area.
+- **Introduction page — Explain:** use one clear product statement, one real screenshot of the current app, a short explanation of schedule/tasks/inbox/meeting prep/expense receipts, and one primary route into the product. Do not invent testimonials, outcome metrics, or integrations that are not live.
 - **Shared frame:** reuse the same wordmark, accent, type scale, button treatment, radii, and spacing. Keep navigation appropriate to the task: app navigation for operating; a small public-site menu for learning about the tool.
 - **Responsive tests:** at 1440px, keep a readable content measure and a clear main/secondary relationship. At 375px, use the existing bottom navigation, stack content in priority order, and keep `scrollWidth <= clientWidth`.
 
@@ -173,10 +173,11 @@ The NovaraAI case is a human designer reference, not a Gestalt output, and is on
 ## Introduction page — Explain
 
 - **Audience:** people evaluating a lightweight workday workspace. **Surface:** public product landing page at `/`; the working app remains at `/app/`.
-- **Promise:** “A clearer view of your workday.” Explain schedule, inbox triage, and meeting prep without promising AI or live Google sync.
-- **Flow:** compact public navigation → centered headline and short explanation → real screenshot of the current demo app → three task-oriented feature explanations → one repeated CTA into the demo → plainly stated demo limitations.
+- **Promise:** “A clearer view of your workday.” Explain schedule, priority tasks due today, inbox triage, meeting prep, and expense receipts without promising AI or live integrations.
+- **Flow:** compact public navigation → centered headline and short explanation → real screenshot of the current demo app → four task-oriented feature explanations → one repeated CTA into the demo → plainly stated demo limitations.
 - **Reference transfer:** the supplied Elyos page uses a high-contrast, spacious hero, one strong action, and a product-capability section before a final CTA. Borrow the conversion sequence only. Keep Daybrief’s warm paper/ink/blue tokens; do not copy Elyos’s black/orange palette, wordmark, copy, or assets.
-- **Product preview:** use `assets/workspace-preview.png`, captured from the actual Daybrief demo. Keep it inside a quiet browser-like frame; no fabricated interface or results. The sample-data disclaimer remains visible on the app itself and is repeated next to the CTA.
+- **Product preview:** use `assets/workspace-preview-v2.png`, captured from the actual Daybrief demo. Keep it inside a quiet browser-like frame; no fabricated interface or results. The sample-data disclaimer remains visible on the app itself and is repeated next to the CTA.
+- **Expense boundary:** receipt files stay in browser storage. The exported CSV is a generic handoff summary, not a verified Concur import template; users attach receipts manually. Do not imply direct SAP Concur sync.
 - **Testable rules:** at 1440px the hero text stays centered and the preview is at most 1160px wide; at 375px all page content fits the viewport without horizontal scrolling; all demo links land on `/app/`; feature sections name only capabilities already present in the app; page includes no testimonials, customer logos, metrics, or claims of live integrations.
 
 ## Reference findings
