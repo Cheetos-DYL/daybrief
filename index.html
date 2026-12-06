@@ -13,6 +13,52 @@
     @media(max-width:1050px){.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.two-col{grid-template-columns:minmax(0,1.2fr) minmax(260px,.9fr)}}
     @media(max-width:780px){.sidebar{display:none}.main{margin-left:0;padding-bottom:72px}.topbar{height:58px;padding:0 17px}.content{padding:27px 17px 40px}.page-head{align-items:flex-start;flex-direction:column}.head-actions{width:100%;justify-content:flex-start}.two-col,.inbox-layout{grid-template-columns:1fr}.panel{min-width:0}.mobile-nav{position:fixed;z-index:10;bottom:0;left:0;right:0;height:62px;background:rgba(252,252,250,.96);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,1fr);padding:4px 8px calc(4px + env(safe-area-inset-bottom));backdrop-filter:blur(12px)}.mobile-nav .nav-button{flex-direction:column;justify-content:center;gap:2px;padding:4px 0;font-size:9px}.mobile-nav .nav-button svg{width:17px;height:17px}.mobile-nav .nav-count{display:none}.inbox-layout aside{order:2}.week-strip{gap:2px;padding:12px 8px}.day-chip{padding:8px 1px}.day-name{font-size:8px}.event-row{grid-template-columns:48px 3px minmax(0,1fr);gap:9px}.event-actions{grid-column:3;justify-content:flex-start;margin-top:-3px}.search-wrap{margin-left:0;flex:1}.search-wrap input{width:100%}.filter-bar{gap:3px}.demo-pill{font-size:9px;padding:5px 7px}.connect-button{padding:8px 10px;font-size:11px}}
     @media(max-width:430px){.summary-grid{gap:9px}.summary-card{padding:13px;min-height:94px}.summary-value{font-size:21px}.summary-caption{font-size:10px}.summary-top{font-size:10px}.top-actions{gap:7px}.field-row{grid-template-columns:1fr}.panel-head{padding:15px}.panel-body{padding-left:14px;padding-right:14px}.inbox-list{padding:0 10px}.page-title{font-size:27px}}
+    /* Daybrief design pass: quiet editorial operations */
+    :root{--paper:#f6f5f0;--surface:#fff;--ink:#17262e;--muted:#53636b;--line:#e6e5df;--blue:#285a73;--blue-soft:#e9f1f3;--green:#3e6a59;--green-soft:#edf4ef;--amber:#80571f;--amber-soft:#f7f0e2;--red:#a45445;--red-soft:#f8eeeb}
+    body{line-height:1.55}
+    .sidebar{width:224px;background:#faf9f5;padding:24px 16px}
+    .brand{padding-bottom:24px}
+    .brand-mark{border-radius:8px}
+    .brand-caption{letter-spacing:.04em}
+    .nav-label{color:var(--muted);font-size:11px;text-transform:none;letter-spacing:0;font-weight:600}
+    .nav-button{border-radius:6px}
+    .nav-count{border-radius:5px}
+    .main{margin-left:224px}
+    .page-title{font-size:32px;line-height:1.12;letter-spacing:-.04em}
+    .eyebrow{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:0;text-transform:none;margin-bottom:6px}
+    .page-head{margin-bottom:24px}
+    .summary-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-bottom:26px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .summary-card{min-height:0;padding:13px 15px 13px 0;background:transparent;border:0;border-radius:0;box-shadow:none}
+    .summary-card+.summary-card{border-left:1px solid var(--line);padding-left:16px}
+    .summary-top{display:block;color:var(--muted);font-size:11px;font-weight:560}
+    .summary-icon{display:none}
+    .summary-value{margin-top:5px;font-size:22px;letter-spacing:-.04em}
+    .summary-caption{margin-top:3px;font-size:10px}
+    .summary-card:first-child .summary-value{font-size:26px;color:var(--blue)}
+    .two-col{grid-template-columns:minmax(0,1.35fr) minmax(320px,1fr);gap:34px}
+    .panel{min-width:0;background:transparent;border:0;border-radius:0;overflow:visible}
+    .panel-head{padding:0 0 12px;border-bottom:1px solid var(--line)}
+    .panel-title{font-size:16px}
+    .panel-body{padding:4px 0}
+    .event-row{padding:14px 0}
+    .tag{border-radius:3px}
+    .filter-bar{padding:13px 0;border-radius:0}
+    .filter-button{border-radius:5px}
+    .week-strip{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+    .day-chip{border-radius:5px}
+    .notice{padding:13px 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0;color:var(--muted)}
+    .privacy-note{padding:10px 0 10px 12px;background:transparent;border:0;border-left:2px solid var(--line);border-radius:0}
+    .demo-pill{border-radius:4px;text-transform:none;letter-spacing:0}
+    .connect-button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:6px}
+    .connect-button:hover{background:#f2f3ef;color:var(--ink)}
+    .primary-button,.secondary-button,.quiet-button,.danger-button,.icon-button{border-radius:6px}
+    .brief-kicker{font-size:10px;letter-spacing:.04em;text-transform:none}
+    .search-wrap input{border-radius:6px}
+    .summary-caption,.email-preview,.email-time{font-size:11px}
+    .event-meta{font-size:12px}
+    @media(max-width:1050px){.two-col{grid-template-columns:minmax(0,1.2fr) minmax(260px,.9fr)}.summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.summary-card+.summary-card{border-left:0}.summary-card:nth-child(2),.summary-card:nth-child(4){padding-left:14px}.summary-card:nth-child(3){padding-left:0;border-top:0}.summary-card:nth-child(4){border-top:0}}
+    @media(max-width:780px){.main{margin-left:0}.two-col{grid-template-columns:1fr}.two-col>.panel:first-child{padding-bottom:18px;border-bottom:1px solid var(--line)}.summary-grid{margin-bottom:20px}.event-meta{white-space:normal;overflow:visible;text-overflow:clip}}
+    @media(max-width:430px){.summary-card{padding:12px 10px 12px 0}.summary-card+.summary-card{padding-left:12px}.summary-card:nth-child(3){padding-left:0}.page-title{font-size:27px}}
   </style>
 </head>
 <body>
@@ -63,11 +109,11 @@
         {id:'m4',title:'Supplier Follow-up',date:addDays(today,1),start:'10:00',end:'10:30',attendees:['Taylor Brooks'],location:'Google Meet',description:'Confirm delivery dates and next steps.'}
       ],
       emails:[
-        {id:'e1',sender:'Alex Morgan',address:'alex.morgan@example.com',subject:'Updated partnership proposal',preview:'I have attached the revised rollout milestones and the revised service levels…',time:'8:42 AM',unread:true,needsReply:true,archived:false,body:'Hi there,\n\nI have attached the revised rollout milestones and service levels for our review today. The main change is a phased launch across the first two markets.\n\nCould you confirm whether the proposed support model works for your team?\n\nBest,\nAlex'},
-        {id:'e2',sender:'Priya Shah',address:'priya.shah@example.com',subject:'Notes for our 9:30 review',preview:'The open items are partner training, launch criteria, and support coverage…',time:'8:16 AM',unread:true,needsReply:false,archived:false,body:'Morning there,\n\nFor the 9:30 review, I suggest we focus on partner training, launch criteria, and support coverage. I will bring the latest readiness tracker.\n\nSee you shortly,\nPriya'},
-        {id:'e3',sender:'Jordan Lee',address:'jordan.lee@example.com',subject:'Re: Q4 product priorities',preview:'The team can bring a short view of the top customer requests and trade-offs…',time:'Yesterday',unread:false,needsReply:true,archived:false,body:'Hi there,\n\nThe team can bring a short view of the top customer requests and trade-offs. Let me know if you want us to include the new market requirements as a separate item.\n\nThanks,\nJordan'},
-        {id:'e4',sender:'People Operations',address:'people@example.com',subject:'Updated travel policy',preview:'The revised policy is now available in the team resource centre…',time:'Yesterday',unread:false,needsReply:false,archived:false,body:'Hello,\n\nThe revised travel policy is now available in the team resource centre. No reply is needed.\n\nPeople Operations'},
-        {id:'e5',sender:'Sam Patel',address:'sam.patel@example.com',subject:'Market launch assumptions',preview:'I have added the latest volume assumptions and flagged two items for decision…',time:'Mon',unread:true,needsReply:true,archived:false,body:'Hi there,\n\nI have added the latest volume assumptions and flagged two items for decision: the initial service footprint and the support ramp. Could we review those before the forecast is finalised?\n\nBest,\nSam'}
+        {id:'e1',sender:'Alex Morgan',address:'alex.morgan@example.com',subject:'Updated partnership proposal',preview:'Revised launch milestones and service levels attached.',time:'8:42 AM',unread:true,needsReply:true,archived:false,body:'Hi there,\n\nI have attached the revised rollout milestones and service levels for our review today. The main change is a phased launch across the first two markets.\n\nCould you confirm whether the proposed support model works for your team?\n\nBest,\nAlex'},
+        {id:'e2',sender:'Priya Shah',address:'priya.shah@example.com',subject:'Notes for our 9:30 review',preview:'Agenda: training, launch criteria, and support coverage.',time:'8:16 AM',unread:true,needsReply:false,archived:false,body:'Morning there,\n\nFor the 9:30 review, I suggest we focus on partner training, launch criteria, and support coverage. I will bring the latest readiness tracker.\n\nSee you shortly,\nPriya'},
+        {id:'e3',sender:'Jordan Lee',address:'jordan.lee@example.com',subject:'Re: Q4 product priorities',preview:'Customer requests and trade-offs for Q4 priorities.',time:'Yesterday',unread:false,needsReply:true,archived:false,body:'Hi there,\n\nThe team can bring a short view of the top customer requests and trade-offs. Let me know if you want us to include the new market requirements as a separate item.\n\nThanks,\nJordan'},
+        {id:'e4',sender:'People Operations',address:'people@example.com',subject:'Updated travel policy',preview:'Policy update available; no reply needed.',time:'Yesterday',unread:false,needsReply:false,archived:false,body:'Hello,\n\nThe revised travel policy is now available in the team resource centre. No reply is needed.\n\nPeople Operations'},
+        {id:'e5',sender:'Sam Patel',address:'sam.patel@example.com',subject:'Market launch assumptions',preview:'Volume assumptions and two launch decisions to review.',time:'Mon',unread:true,needsReply:true,archived:false,body:'Hi there,\n\nI have added the latest volume assumptions and flagged two items for decision: the initial service footprint and the support ramp. Could we review those before the forecast is finalised?\n\nBest,\nSam'}
       ], drafts:[], briefs:['m1']
     });
     function loadState(){
@@ -89,11 +135,11 @@
     function summaryCard(label,value,caption,icon){return `<div class="summary-card"><div class="summary-top"><span>${label}</span><span class="summary-icon" aria-hidden="true">${icon}</span></div><div class="summary-value">${value}</div><div class="summary-caption">${caption}</div></div>`;}
     const icons={calendar:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9.5h17"/></svg>',mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="m4 6 8 6 8-6"/></svg>',reply:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m9 10-5 4 5 4v-3c5-1 8 1 10 4-1-6-4-10-10-9z"/></svg>',brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3.5h9l4 4v13H6a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z"/><path d="M14.5 3.5v5h5M8 12h8m-8 3.5h8"/></svg>'};
     function renderToday(){
-      const todays=eventsFor(today), inbox=state.emails.filter(e=>!e.archived).slice(0,4), replies=state.emails.filter(e=>e.needsReply&&!e.archived).length;
+      const todays=eventsFor(today), upcoming=state.events.filter(e=>e.date>today).length, inbox=state.emails.filter(e=>!e.archived).slice(0,3), replies=state.emails.filter(e=>e.needsReply&&!e.archived).length;
       return `${pageHead(`${new Intl.DateTimeFormat('en-US',{weekday:'long'}).format(new Date())} · Personal workspace`,`${greeting()} — your day is ready.`,`A clear view of ${fmtDate(today,{weekday:'long',month:'long',day:'numeric'})}.`,`<button class="secondary-button" data-action="compose">New email draft</button><button class="primary-button" data-action="new-event">Add to schedule</button>`)}
-        <div class="grid summary-grid">${summaryCard('Meetings today',todays.length,`${state.events.filter(e=>e.date>=today).length} on your schedule`,icons.calendar)}${summaryCard('Unread emails',unreadCount(),'In your demo inbox',icons.mail)}${summaryCard('Replies to consider',replies,'Flagged for follow-up',icons.reply)}${summaryCard('Briefings ready',state.briefs.length,'Meeting prep drafts',icons.brief)}</div>
-        <div class="grid two-col"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Today’s schedule</h2><div class="panel-note">${fmtDate(today,{month:'long',day:'numeric'})} · Local demo calendar</div></div><button class="quiet-button" data-page="schedule">Full schedule →</button></div><div class="panel-body">${todays.length?todays.map(eventRow).join(''):'<div class="empty"><strong>No meetings today</strong>Your schedule is clear.</div>'}</div></section>
-        <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Inbox at a glance</h2><div class="panel-note">Priority messages from your demo inbox</div></div><button class="quiet-button" data-page="inbox">Open inbox →</button></div><div class="panel-body">${inbox.length?inbox.map(e=>emailRow(e,true)).join(''):'<div class="empty"><strong>Inbox is clear</strong>No active messages.</div>'}</div></section></div>
+        <div class="grid summary-grid">${summaryCard('Replies to consider',replies,'Across active inbox',icons.reply)}${summaryCard('Meetings today',todays.length,`${upcoming} upcoming`,icons.calendar)}${summaryCard('Unread emails',unreadCount(),'In your demo inbox',icons.mail)}${summaryCard('Briefings ready',state.briefs.length,'Meeting prep drafts',icons.brief)}</div>
+        <div class="grid two-col"><section class="panel"><div class="panel-head"><div><h2 class="panel-title">Today’s schedule</h2><div class="panel-note">${fmtDate(today,{month:'long',day:'numeric'})} · Local demo calendar</div></div><button class="quiet-button" data-page="schedule">Full schedule</button></div><div class="panel-body">${todays.length?todays.map(eventRow).join(''):'<div class="empty"><strong>No meetings today</strong>Your schedule is clear.</div>'}</div></section>
+        <section class="panel"><div class="panel-head"><div><h2 class="panel-title">Inbox at a glance</h2><div class="panel-note">Priority messages from your demo inbox</div></div><button class="quiet-button" data-page="inbox">Open inbox</button></div><div class="panel-body">${inbox.length?inbox.map(e=>emailRow(e,true)).join(''):'<div class="empty"><strong>Inbox is clear</strong>No active messages.</div>'}</div></section></div>
         <div class="section-space notice"><strong>Demo mode:</strong> These are sample events and emails. Changes are saved only in this browser; nothing is sent to Google or another person. Use <em>Connect Google</em> only after adding a secure OAuth backend.</div>`;
     }
     function weekStart(key){const d=fromKey(key);return addDays(key,-((d.getDay()+6)%7));}
