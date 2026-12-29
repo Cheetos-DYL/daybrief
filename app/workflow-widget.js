@@ -8,6 +8,7 @@
   const STAGE_ORDER = ["raw", "ea_brief", "exec_decision", "action_flow"];
   const SPEEDS = [0.75, 1, 1.5];
   const REDUCED = () => !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const cssEsc = (v) => (window.CSS && CSS.escape ? CSS.escape(String(v)) : String(v).replace(/["\\]/g, "\\$&"));
 
   function mount(hostEl, options) {
     const D = W();
@@ -57,6 +58,7 @@
       const ok = saveWorkflow(wf);
       safeOnStateChange();
       if (!ok) notify("Browser storage is unavailable; changes may not persist.");
+      render();
     }
 
     function visibleItems() { return wf.flowId ? wf.items.filter((i) => i.flowId === wf.flowId) : wf.items; }
@@ -159,13 +161,14 @@
         </div>
         <div class="db-wf-grid">
           <div class="db-wf-rail" role="group" aria-label="Operations workflow">
-            <div class="db-wf-rail-track" aria-hidden="true"></div>
-            <div class="db-wf-rail-beam" data-role="rail-beam" aria-hidden="true"></div>
             <div class="db-wf-rail-head">
               <h3 class="db-wf-rail-title">Operations workflow</h3>
               <span class="db-wf-running"><span class="db-wf-dot" aria-hidden="true"></span>Running</span>
             </div>
-            <div class="db-wf-rail-nodes" data-role="rail-nodes"></div>
+            <div class="db-wf-rail-nodes" data-role="rail-nodes">
+              <div class="db-wf-rail-track" aria-hidden="true"></div>
+              <div class="db-wf-rail-beam" data-role="rail-beam" aria-hidden="true"></div>
+            </div>
           </div>
           <div class="db-wf-board" data-role="board"></div>
         </div>
@@ -190,7 +193,7 @@
         const col = document.createElement("div");
         col.className = "db-wf-col";
         col.setAttribute("data-stage", s.key);
-        col.innerHTML = `<div class="db-wf-col-head"><h3 class="db-wf-col-title">${escapeHTML(s.colTitle)}</h3><span class="db-wf-col-count" data-role="col-count" data-stage="${escapeHTML(s.key)}">0</span></div><div class="db-wf-col-list" data-role="col-list" data-stage="${escapeHTML(s.key)}"></div>`;
+        col.innerHTML = `<div class="db-wf-col-head"><h3 class="db-wf-col-title">${escapeHTML(s.colTitle || s.label)}</h3><span class="db-wf-col-count" data-role="col-count" data-stage="${escapeHTML(s.key)}">0</span></div><div class="db-wf-col-list" data-role="col-list" data-stage="${escapeHTML(s.key)}"></div>`;
         board.appendChild(col);
       });
 
@@ -257,8 +260,10 @@
       }
       const items = String(v.txt || "").split("\n").filter(Boolean).slice(0, 4);
       const doneCount = (wf.checks && wf.checks[card.id]) ? wf.checks[card.id].filter(Boolean).length : 0;
+      const sel = selectedItem();
+      const autoAction = autoPlaying && sel && sel.id === card.id && st === "action_flow";
       const lines = items.map((line, idx) => {
-        const done = idx < Math.max(1, doneCount);
+        const done = autoAction ? false : idx < Math.max(1, doneCount);
         return `<div class="db-wf-work-action ${done ? "db-wf-work-action--done" : ""}" data-action-idx="${idx}"><svg class="db-wf-work-action-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.5" stroke="currentColor"/><path d="M5 8.2 7.1 10.2 11.2 5.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>${escapeHTML(line)}</span></div>`;
       }).join("");
       return `<div class="db-wf-work-actions">${lines || `<div class="db-wf-work-action db-wf-work-action--done"><span>${escapeHTML(v.sum || "Actions complete.")}</span></div>`}</div>`;
@@ -325,23 +330,34 @@
         if (!r1 || !node) return;
         const dx = r1.left - r2.left;
         const dy = r1.top - r2.top;
-        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) return;
+        if (Math.abs(dx) < 0.5 && Math.abs(dy) < 0.5) {
+          if (typeof node._flipCancel === "function") node._flipCancel();
+          return;
+        }
+        if (typeof node._flipCancel === "function") node._flipCancel();
         node.style.transition = "none";
         node.style.transform = `translate3d(${dx}px,${dy}px,0)`;
         node.classList.add("db-wf-card--flying");
         void node.offsetWidth;
         requestAnimationFrame(() => {
+          if (!node.isConnected) return;
           node.style.transition = "transform 520ms cubic-bezier(0.22,1,0.36,1), box-shadow .25s ease";
           node.style.transform = "translate3d(0,0,0)";
+          let done = false;
           const cleanup = () => {
+            if (done) return;
+            done = true;
             node.style.transition = "";
             node.style.transform = "";
             node.classList.remove("db-wf-card--flying");
             node.removeEventListener("transitionend", onEnd);
+            clearTimeout(timer);
+            if (node._flipCancel === cleanup) node._flipCancel = null;
           };
-          const onEnd = (ev) => { if (ev.propertyName === "transform") cleanup(); };
+          const onEnd = (ev) => { if (ev.target === node && ev.propertyName === "transform") cleanup(); };
+          const timer = setTimeout(cleanup, 580);
+          node._flipCancel = cleanup;
           node.addEventListener("transitionend", onEnd);
-          setTimeout(cleanup, 580);
         });
       });
     }
@@ -350,14 +366,44 @@
       const vis = visibleItems();
       const visibleSet = new Set(vis.map((i) => i.id));
       moveCardsWithFLIP(() => {
-        STAGES.forEach((s) => { el.colLists[s.key].innerHTML = ""; });
+        const byStage = Object.fromEntries(STAGES.map((s) => [s.key, []]));
         vis.forEach((card) => {
-          const node = cardEls.get(card.id);
-          if (!node) return;
           const s = stageMap[card.stage] || stageMap.raw;
-          el.colLists[s.key].appendChild(node);
-          node.classList.toggle("db-wf-card--hidden", !visibleSet.has(card.id));
+          byStage[s.key].push(card);
         });
+        STAGES.forEach((s) => {
+          const list = el.colLists[s.key];
+          let empty = list.querySelector('[data-role="col-empty"]');
+          if (!empty) {
+            empty = document.createElement("div");
+            empty.className = "db-wf-empty";
+            empty.setAttribute("data-role", "col-empty");
+            empty.textContent = "No items in this stage.";
+          }
+          const want = byStage[s.key];
+          want.forEach((card, idx) => {
+            const node = cardEls.get(card.id);
+            if (!node) return;
+            const ref = list.children[idx] || null;
+            if (node.parentNode !== list || ref !== node) list.insertBefore(node, ref);
+            node.classList.toggle("db-wf-card--hidden", !visibleSet.has(card.id));
+          });
+          // remove stale card nodes not in this column
+          Array.from(list.querySelectorAll(".db-wf-card")).forEach((node) => {
+            const id = node.getAttribute("data-id");
+            const keep = want.some((c) => c.id === id);
+            if (!keep) {
+              node.classList.add("db-wf-card--hidden");
+              if (node.parentNode === list) list.removeChild(node);
+            }
+          });
+          if (want.length === 0) {
+            if (!empty.parentNode) list.appendChild(empty);
+          } else if (empty.parentNode === list) {
+            list.removeChild(empty);
+          }
+        });
+        // hide non-visible cards that aren't placed
         wf.items.forEach((card) => {
           const node = cardEls.get(card.id);
           if (!node) return;
@@ -389,6 +435,7 @@
 
     function renderStatus() {
       const running = autoPlaying && !destroyed;
+      if (el.section) el.section.classList.toggle("db-wf-section--playing", !!running);
       el.statusText.textContent = running ? "Auto-play" : "Manual control";
       el.statusPill.classList.toggle("db-wf-status-pill--manual", !running);
       el.playBtn.textContent = running ? (opts.mode === "interactive" ? "Pause tour" : "Pause") : (opts.mode === "interactive" ? "Auto tour" : "Play");
@@ -470,10 +517,10 @@
 
     function restoreFocus(focusKey) {
       if (!focusKey || !focusKey.wf) return;
-      let selector = `[data-wf="${escapeHTML(focusKey.wf)}"]`;
-      if (focusKey.id) selector += `[data-id="${escapeHTML(focusKey.id)}"]`;
-      if (focusKey.stage) selector += `[data-stage="${escapeHTML(focusKey.stage)}"]`;
-      if (focusKey.idx != null && focusKey.idx !== "") selector += `[data-idx="${escapeHTML(focusKey.idx)}"]`;
+      let selector = `[data-wf="${cssEsc(focusKey.wf)}"]`;
+      if (focusKey.id) selector += `[data-id="${cssEsc(focusKey.id)}"]`;
+      if (focusKey.stage) selector += `[data-stage="${cssEsc(focusKey.stage)}"]`;
+      if (focusKey.idx != null && focusKey.idx !== "") selector += `[data-idx="${cssEsc(focusKey.idx)}"]`;
       const next = el.inspector.querySelector(selector);
       if (next && typeof next.focus === "function") next.focus();
     }
@@ -532,7 +579,7 @@
       if (!card) { tourPos = (tourPos + 1) % tourIds.length; stageProgress = 0; return; }
       const idx = STAGE_ORDER.indexOf(card.stage);
       if (idx < STAGE_ORDER.length - 1) {
-        moveCardsWithFLIP(() => { card.stage = STAGE_ORDER[idx + 1]; });
+        card.stage = STAGE_ORDER[idx + 1];
         wf.selId = card.id;
         stageProgress = 0;
         render();
@@ -541,7 +588,7 @@
         const next = wf.items.find((i) => i.id === tourIds[tourPos]);
         stageProgress = 0;
         if (next) {
-          moveCardsWithFLIP(() => { next.stage = "raw"; });
+          next.stage = "raw";
           wf.selId = next.id;
           render();
         } else {
@@ -559,7 +606,6 @@
       const duration = 3200 / (speed || 1);
       stageProgress = Math.min(1, stageProgress + (delta / duration));
       updateSelectedProgressOnly();
-      renderStatus();
       if (stageProgress >= 1) {
         advanceAutoPlay();
         if (!autoPlaying) return;
@@ -636,7 +682,6 @@
           wf.flowId = wf.flowId ? null : nextFlow;
           ensureSelection();
           if (opts.mode === "interactive") persist(); else render();
-          if (opts.mode !== "interactive") render();
           return;
         }
         if (act === 'flow') {
@@ -655,36 +700,36 @@
 
         if (act === 'card' || act === 'stage' || act === 'final' || act === 'check') {
           pauseToManual();
-          const sel = selectedItem();
+          const selIdAttr = t.getAttribute('data-id');
+          const target = (selIdAttr && wf.items.find((i) => i.id === selIdAttr)) || selectedItem();
           if (act === 'card') {
-            const id = t.getAttribute('data-id');
-            if (id && wf.items.some((i) => i.id === id)) wf.selId = id;
+            if (target) wf.selId = target.id;
             stageProgress = 0;
             if (opts.mode === "interactive") persist(); else render();
             return;
           }
-          if (!sel) return;
+          if (!target) return;
           if (act === 'stage') {
             const stage = t.getAttribute('data-stage');
             if (stageMap[stage]) {
-              sel.stage = stage;
-              wf.selId = sel.id;
+              target.stage = stage;
+              wf.selId = target.id;
               stageProgress = 0;
             }
             if (opts.mode === "interactive") persist(); else render();
             return;
           }
           if (act === 'final') {
-            sel.stage = 'action_flow';
-            wf.selId = sel.id;
+            target.stage = 'action_flow';
+            wf.selId = target.id;
             stageProgress = 0;
             if (opts.mode === "interactive") persist(); else render();
             return;
           }
           if (act === 'check') {
             const idx = Number(t.getAttribute('data-idx'));
-            if (!Array.isArray(wf.checks[sel.id])) wf.checks[sel.id] = (sel.checklist || []).map(() => false);
-            if (idx >= 0 && idx < wf.checks[sel.id].length) wf.checks[sel.id][idx] = !!t.checked;
+            if (!Array.isArray(wf.checks[target.id])) wf.checks[target.id] = (target.checklist || []).map(() => false);
+            if (idx >= 0 && idx < wf.checks[target.id].length) wf.checks[target.id][idx] = !!t.checked;
             if (opts.mode === "interactive") persist(); else render();
             return;
           }
@@ -738,7 +783,7 @@
     function setVisible(v) {
       visible = !!v;
       if (!visible) {
-        if (autoPlaying) stopAutoPlay({ restore: false });
+        if (autoPlaying) stopAutoPlay({ restore: opts.mode === "interactive" });
       } else if (opts.autoPlay && !autoPlaying) {
         startAutoPlay();
       }
