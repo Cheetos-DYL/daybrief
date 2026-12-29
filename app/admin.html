@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Workflow Card Admin — Daybrief</title>
+  <meta name="description" content="Local admin for Daybrief workflow demo cards. Browser-only sample data.">
+  <style>
+    :root{color-scheme:light;--paper:#f6f5f0;--surface:#fff;--ink:#17262e;--muted:#53636b;--line:#e6e5df;--blue:#285a73;--blue-soft:#e9f1f3;--green:#3e6a59;--green-soft:#edf4ef;--amber:#80571f;--amber-soft:#f7f0e2;--red:#a45445;--red-soft:#f8eeeb;--shadow:0 12px 32px rgba(29,43,48,.06);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-synthesis:none;text-rendering:optimizeLegibility}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--paper);color:var(--ink);font-size:14px;line-height:1.5}
+    a{color:var(--blue)}
+    button,input,select,textarea{font:inherit;color:inherit}
+    :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+    .adm-top{position:sticky;top:0;z-index:5;background:rgba(250,250,247,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px clamp(17px,4vw,40px);display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+    .adm-top-left{display:flex;flex-direction:column;gap:4px;min-width:0}
+    .adm-back{font-size:12px;font-weight:650;text-decoration:none;white-space:nowrap}
+    .adm-back:hover{text-decoration:underline;text-underline-offset:3px}
+    .adm-title{margin:0;font-size:20px;font-weight:700;letter-spacing:-.01em}
+    .adm-notice{margin:0;font-size:12px;color:var(--muted);max-width:560px}
+    .adm-actions{display:flex;flex-wrap:wrap;gap:8px}
+    .adm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:4px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:13px;font-weight:620;cursor:pointer;text-decoration:none;white-space:nowrap}
+    .adm-btn:hover{border-color:var(--blue)}
+    .adm-btn--primary{background:var(--blue);border-color:var(--blue);color:#fff}
+    .adm-btn--primary:hover{background:#1f4a60}
+    .adm-btn--danger{background:var(--red-soft);border-color:#e4cdc6;color:var(--red)}
+    .adm-btn--danger:hover{border-color:var(--red)}
+    .adm-btn--sm{min-height:44px;min-width:44px;padding:6px 10px;font-size:12px}
+    .adm-btn[disabled]{opacity:.5;cursor:not-allowed}
+    .adm-shell{max-width:1260px;margin:0 auto;padding:24px clamp(17px,4vw,40px) 60px}
+    .adm-grid{display:grid;grid-template-columns:minmax(300px,420px) minmax(0,1fr);gap:18px;align-items:start}
+    .adm-pane{background:var(--surface);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:16px}
+    .adm-pane-head{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .adm-pane-title{margin:0;font-size:16px;font-weight:680}
+    .adm-count{font-size:12px;color:var(--muted);font-weight:600;white-space:nowrap}
+    .adm-filters{display:grid;grid-template-columns:minmax(0,1fr) 150px;gap:8px;margin-bottom:12px}
+    .adm-input,.adm-select,.adm-textarea{width:100%;min-height:44px;padding:9px 11px;border:1px solid var(--line);border-radius:4px;background:#fff;font-size:13px}
+    .adm-textarea{min-height:96px;resize:vertical;line-height:1.5}
+    .adm-input:focus,.adm-select:focus,.adm-textarea:focus{border-color:var(--blue);outline:2px solid var(--blue-soft);outline-offset:0}
+    .adm-list{display:flex;flex-direction:column;gap:8px;max-height:70vh;overflow-y:auto;padding-right:2px}
+    .adm-row{border:1px solid var(--line);border-radius:8px;padding:10px 12px;background:#fff;display:flex;flex-direction:column;gap:8px}
+    .adm-row--selected{border-color:var(--blue);background:var(--blue-soft)}
+    .adm-row-main{display:flex;gap:10px;align-items:flex-start;justify-content:space-between;width:100%;text-align:left;background:none;border:0;padding:0;cursor:pointer;min-height:44px}
+    .adm-row-title{font-size:13px;font-weight:650;line-height:1.35}
+    .adm-row-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:4px}
+    .adm-cat{font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+    .adm-pill{display:inline-block;font-size:11px;font-weight:620;padding:2px 8px;border-radius:999px;background:var(--blue-soft);color:var(--blue);white-space:nowrap}
+    .adm-row-actions{display:flex;flex-wrap:wrap;gap:6px}
+    .adm-empty{border:1px dashed var(--line);border-radius:8px;padding:22px 16px;text-align:center;color:var(--muted);font-size:13px;display:flex;flex-direction:column;gap:12px;align-items:center}
+    .adm-empty strong{color:var(--ink);font-size:14px}
+    .adm-empty-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+    .adm-form{display:flex;flex-direction:column;gap:14px}
+    .adm-field{display:flex;flex-direction:column;gap:5px}
+    .adm-label{font-size:12px;font-weight:650;color:var(--muted)}
+    .adm-meta-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .adm-stage-tabs{display:flex;flex-wrap:wrap;gap:6px}
+    .adm-stage-tab{min-height:44px;padding:8px 12px;border-radius:4px;border:1px solid var(--line);background:#fff;font-size:12px;font-weight:620;cursor:pointer;color:var(--muted)}
+    .adm-stage-tab[aria-selected="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+    .adm-stage-panel{border:1px solid var(--line);border-radius:8px;padding:14px;display:flex;flex-direction:column;gap:12px;background:#fcfcfa}
+    .adm-stage-panel[hidden]{display:none}
+    .adm-two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .adm-help{font-size:11.5px;color:var(--muted);margin:0}
+    .adm-footer{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding-top:14px}
+    .adm-footer-right{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+    .adm-link{font-size:13px;font-weight:620;text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+    .adm-link:hover{text-decoration:underline;text-underline-offset:3px}
+    .adm-toast-root{position:fixed;bottom:22px;right:22px;z-index:30;display:flex;flex-direction:column;gap:8px;max-width:min(360px,calc(100vw - 44px))}
+    .adm-toast{background:#1e343d;color:#fff;padding:11px 15px;border-radius:9px;box-shadow:var(--shadow);font-size:12.5px;animation:adm-rise .2s ease-out}
+    .adm-toast--error{background:var(--red)}
+    @keyframes adm-rise{from{transform:translateY(7px);opacity:0}to{transform:translateY(0);opacity:1}}
+    .adm-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+    @media(max-width:860px){.adm-grid{grid-template-columns:1fr}.adm-list{max-height:none}.adm-meta-grid,.adm-two{grid-template-columns:1fr}.adm-filters{grid-template-columns:1fr}}
+    @media(max-width:430px){.adm-title{font-size:18px}.adm-shell{padding:18px 14px 48px}.adm-pane{padding:13px}.adm-top{padding:12px 14px}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="adm-top">
+    <div class="adm-top-left">
+      <a class="adm-back" href="./index.html">← Back to Workspace</a>
+      <h1 class="adm-title">Workflow Card Admin</h1>
+      <p class="adm-notice">Changes save to this browser's localStorage and sync immediately with the Daybrief workspace. Nothing is sent or uploaded.</p>
+    </div>
+    <div class="adm-actions">
+      <button type="button" class="adm-btn adm-btn--primary" data-adm="new">+ New card</button>
+      <button type="button" class="adm-btn" data-adm="export">Export JSON</button>
+      <button type="button" class="adm-btn" data-adm="import">Import JSON</button>
+      <button type="button" class="adm-btn adm-btn--danger" data-adm="reset">Reset to 10 defaults</button>
+      <input type="file" id="adm-import-file" accept="application/json,.json" class="adm-sr" aria-label="Import workflow JSON file">
+    </div>
+  </header>
+  <main class="adm-shell">
+    <div class="adm-grid">
+      <section class="adm-pane" aria-label="Card list">
+        <div class="adm-pane-head">
+          <h2 class="adm-pane-title">Cards</h2>
+          <span class="adm-count" id="adm-count" aria-live="polite">0 cards</span>
+        </div>
+        <div class="adm-filters">
+          <input type="search" class="adm-input" id="adm-search" placeholder="Search title or category…" aria-label="Search cards by title or category">
+          <select class="adm-select" id="adm-stage-filter" aria-label="Filter cards by stage">
+            <option value="">All stages</option>
+          </select>
+        </div>
+        <div class="adm-list" id="adm-list"></div>
+      </section>
+      <section class="adm-pane" aria-label="Card editor">
+        <div class="adm-pane-head">
+          <h2 class="adm-pane-title">Card editor</h2>
+        </div>
+        <div id="adm-editor"></div>
+      </section>
+    </div>
+  </main>
+  <div class="adm-toast-root" id="adm-toast-root" aria-live="polite" aria-atomic="false"></div>
+  <script src="./workflow-data.js"></script>
+  <script>
+    'use strict';
+    (() => {
+      const D = window.DaybriefWorkflowData;
+      if (!D) { document.getElementById('adm-editor').textContent = 'Workflow data module failed to load.'; return; }
+      const { STAGES, FLOW_NODES, escapeHTML, createBlankCard, validateCard, loadWorkflow, saveWorkflow, resetWorkflow, exportWorkflowJSON, importWorkflowJSON } = D;
+      const stageMap = Object.fromEntries(STAGES.map((s) => [s.key, s]));
+      const stageIndex = Object.fromEntries(STAGES.map((s, i) => [s.key, i]));
+      let wf = loadWorkflow();
+      let selId = wf.selId || (wf.items[0] ? wf.items[0].id : null);
+      let draft = null;          // working copy of the selected card (unsaved edits)
+      let draftDirty = false;
+      let activeStageTab = 'raw';
+      let search = '';
+      let stageFilter = '';
+
+      const toastRoot = document.getElementById('adm-toast-root');
+      const toast = (message, isError) => {
+        const el = document.createElement('div');
+        el.className = 'adm-toast' + (isError ? ' adm-toast--error' : '');
+        el.setAttribute('role', 'status');
+        el.textContent = message;
+        toastRoot.appendChild(el);
+        setTimeout(() => el.remove(), 3200);
+      };
+
+      const persist = () => {
+        wf.selId = selId;
+        const ok = saveWorkflow(wf);
+        if (!ok) toast('Browser storage is unavailable; changes may not persist.', true);
+        return ok;
+      };
+
+      const selectedCard = () => wf.items.find((c) => c.id === selId) || null;
+
+      const startDraft = (card) => {
+        draft = card ? JSON.parse(JSON.stringify(card)) : null;
+        draftDirty = false;
+        activeStageTab = card ? card.stage : 'raw';
+      };
+
+      const visibleItems = () => wf.items.filter((c) => {
+        if (stageFilter && c.stage !== stageFilter) return false;
+        if (search) {
+          const q = search.toLowerCase();
+          if (!c.title.toLowerCase().includes(q) && !c.cat.toLowerCase().includes(q)) return false;
+        }
+        return true;
+      });
+
+      const renderList = () => {
+        const list = document.getElementById('adm-list');
+        const vis = visibleItems();
+        document.getElementById('adm-count').textContent = wf.items.length + (wf.items.length === 1 ? ' card' : ' cards');
+        if (!wf.items.length) {
+          list.innerHTML = '<div class="adm-empty"><strong>No cards yet</strong><span>Create your first card or restore the 10 executive demo defaults.</span><div class="adm-empty-actions"><button type="button" class="adm-btn adm-btn--primary" data-adm="new">+ New card</button><button type="button" class="adm-btn" data-adm="reset">Reset to 10 defaults</button></div></div>';
+          return;
+        }
+        if (!vis.length) {
+          list.innerHTML = '<div class="adm-empty"><strong>No matches</strong><span>Try a different search or stage filter.</span></div>';
+          return;
+        }
+        list.innerHTML = vis.map((c) => {
+          const idx = wf.items.findIndex((x) => x.id === c.id);
+          const st = stageMap[c.stage];
+          return `<div class="adm-row ${c.id === selId ? 'adm-row--selected' : ''}">
+            <button type="button" class="adm-row-main" data-adm="select" data-id="${escapeHTML(c.id)}" aria-pressed="${c.id === selId}">
+              <span><span class="adm-row-title">${escapeHTML(c.title)}</span>
+              <span class="adm-row-meta"><span class="adm-cat">${escapeHTML(c.cat)}</span><span class="adm-pill">${escapeHTML(st.label)}</span></span></span>
+            </button>
+            <div class="adm-row-actions">
+              <button type="button" class="adm-btn adm-btn--sm" data-adm="up" data-id="${escapeHTML(c.id)}" ${idx === 0 ? 'disabled' : ''} aria-label="Move ${escapeHTML(c.title)} up">↑</button>
+              <button type="button" class="adm-btn adm-btn--sm" data-adm="down" data-id="${escapeHTML(c.id)}" ${idx === wf.items.length - 1 ? 'disabled' : ''} aria-label="Move ${escapeHTML(c.title)} down">↓</button>
+              <button type="button" class="adm-btn adm-btn--sm" data-adm="duplicate" data-id="${escapeHTML(c.id)}">Duplicate</button>
+              <button type="button" class="adm-btn adm-btn--sm adm-btn--danger" data-adm="delete" data-id="${escapeHTML(c.id)}">Delete</button>
+            </div>
+          </div>`;
+        }).join('');
+      };
+
+      const stagePanel = (key) => {
+        const s = stageMap[key];
+        const v = draft.views[key];
+        const hidden = key === activeStageTab ? '' : ' hidden';
+        return `<div class="adm-stage-panel" id="adm-panel-${key}" role="tabpanel" aria-labelledby="adm-tab-${key}"${hidden}>
+          <div class="adm-two">
+            <div class="adm-field"><label class="adm-label" for="adm-${key}-who">Who (actor)</label><input class="adm-input" id="adm-${key}-who" data-field="who" data-stage="${key}" value="${escapeHTML(v.who)}"></div>
+            <div class="adm-field"><label class="adm-label" for="adm-${key}-at">Time</label><input class="adm-input" id="adm-${key}-at" data-field="at" data-stage="${key}" value="${escapeHTML(v.at)}" placeholder="e.g. 09:15 or Pending"></div>
+          </div>
+          <div class="adm-field"><label class="adm-label" for="adm-${key}-sum">Summary</label><input class="adm-input" id="adm-${key}-sum" data-field="sum" data-stage="${key}" value="${escapeHTML(v.sum)}"></div>
+          <div class="adm-field"><label class="adm-label" for="adm-${key}-txt">Output text (drives the workspace diff view)</label><textarea class="adm-textarea" id="adm-${key}-txt" data-field="txt" data-stage="${key}" rows="5">${escapeHTML(v.txt)}</textarea></div>
+        </div>`;
+      };
+
+      const renderEditor = () => {
+        const editor = document.getElementById('adm-editor');
+        if (!draft) {
+          editor.innerHTML = '<div class="adm-empty"><strong>No card selected</strong><span>Select a card from the list, or create a new one.</span><div class="adm-empty-actions"><button type="button" class="adm-btn adm-btn--primary" data-adm="new">+ New card</button></div></div>';
+          return;
+        }
+        const isNew = !wf.items.some((c) => c.id === draft.id);
+        editor.innerHTML = `<form class="adm-form" id="adm-form" novalidate>
+          <div class="adm-meta-grid">
+            <div class="adm-field"><label class="adm-label" for="adm-title">Title (required)</label><input class="adm-input" id="adm-title" data-meta="title" value="${escapeHTML(draft.title)}" required></div>
+            <div class="adm-field"><label class="adm-label" for="adm-cat">Category</label><input class="adm-input" id="adm-cat" data-meta="cat" value="${escapeHTML(draft.cat)}" list="adm-cat-suggestions"><datalist id="adm-cat-suggestions">${[...new Set(wf.items.map((c) => c.cat).concat(['REPORTING','INBOX','CALENDAR','BOARD','TRAVEL','EXPENSES','CRM','RESEARCH','STAKEHOLDERS','COMMS']))].map((c) => `<option value="${escapeHTML(c)}">`).join('')}</datalist></div>
+            <div class="adm-field"><label class="adm-label" for="adm-flow">Flow node</label><select class="adm-select" id="adm-flow" data-meta="flowId">${FLOW_NODES.map((n) => `<option value="${escapeHTML(n.id)}" ${draft.flowId === n.id ? 'selected' : ''}>${escapeHTML(n.title)}</option>`).join('')}</select></div>
+            <div class="adm-field"><label class="adm-label" for="adm-stage">Current stage</label><select class="adm-select" id="adm-stage" data-meta="stage">${STAGES.map((s) => `<option value="${s.key}" ${draft.stage === s.key ? 'selected' : ''}>${escapeHTML(s.label)}</option>`).join('')}</select></div>
+          </div>
+          <div>
+            <p class="adm-label" id="adm-stage-tabs-label">4-stage content editor</p>
+            <div class="adm-stage-tabs" role="tablist" aria-labelledby="adm-stage-tabs-label">
+              ${STAGES.map((s, i) => `<button type="button" class="adm-stage-tab" role="tab" id="adm-tab-${s.key}" data-adm="stage-tab" data-stage="${s.key}" aria-selected="${s.key === activeStageTab}" aria-controls="adm-panel-${s.key}">${i + 1} ${escapeHTML(s.label)}</button>`).join('')}
+            </div>
+            ${STAGES.map((s) => stagePanel(s.key)).join('')}
+          </div>
+          <div class="adm-field">
+            <label class="adm-label" for="adm-checklist">EA governance &amp; handoff checks (one item per line)</label>
+            <textarea class="adm-textarea" id="adm-checklist" data-meta="checklist" rows="4">${escapeHTML(draft.checklist.join('\n'))}</textarea>
+            <p class="adm-help">These appear as the verification checklist in the workspace inspector.</p>
+          </div>
+          <div class="adm-footer">
+            <button type="button" class="adm-btn adm-btn--danger" data-adm="delete" data-id="${escapeHTML(draft.id)}" ${isNew ? 'disabled' : ''}>Delete card</button>
+            <div class="adm-footer-right">
+              <a class="adm-link" href="./index.html">Open in Workspace →</a>
+              <button type="submit" class="adm-btn adm-btn--primary" data-adm="save">${isNew ? 'Create card' : 'Save card'}</button>
+            </div>
+          </div>
+        </form>`;
+      };
+
+      const renderAll = () => { renderList(); renderEditor(); };
+
+      const selectCard = (id) => {
+        if (draftDirty && draft && !window.confirm('Discard unsaved changes to the current card?')) return false;
+        selId = id;
+        startDraft(selectedCard());
+        wf.selId = selId;
+        persist();
+        renderAll();
+        return true;
+      };
+
+      const saveDraft = () => {
+        if (!draft) return;
+        const errors = validateCard(draft);
+        if (errors.length) { toast(errors[0], true); return; }
+        const idx = wf.items.findIndex((c) => c.id === draft.id);
+        const clean = JSON.parse(JSON.stringify(draft));
+        clean.title = clean.title.trim();
+        if (idx >= 0) wf.items[idx] = clean; else wf.items.push(clean);
+        if (!wf.checks[clean.id] || wf.checks[clean.id].length !== clean.checklist.length) wf.checks[clean.id] = clean.checklist.map(() => false);
+        selId = clean.id;
+        wf.selId = selId;
+        draftDirty = false;
+        persist();
+        renderAll();
+        toast(idx >= 0 ? 'Card saved to this browser.' : 'Card created in this browser.');
+      };
+
+      const deleteCard = (id) => {
+        const card = wf.items.find((c) => c.id === id);
+        if (!card) return;
+        if (!window.confirm('Delete "' + card.title + '"? This only affects local demo data.')) return;
+        wf.items = wf.items.filter((c) => c.id !== id);
+        delete wf.checks[id];
+        if (selId === id) {
+          selId = wf.items[0] ? wf.items[0].id : null;
+          wf.selId = selId;
+          startDraft(selectedCard());
+        }
+        persist();
+        renderAll();
+        toast('Card deleted.');
+      };
+
+      const moveCard = (id, dir) => {
+        const idx = wf.items.findIndex((c) => c.id === id);
+        const to = idx + dir;
+        if (idx < 0 || to < 0 || to >= wf.items.length) return;
+        const [card] = wf.items.splice(idx, 1);
+        wf.items.splice(to, 0, card);
+        persist();
+        renderList();
+        toast('Card moved ' + (dir < 0 ? 'up' : 'down') + '.');
+      };
+
+      const duplicateCard = (id) => {
+        const card = wf.items.find((c) => c.id === id);
+        if (!card) return;
+        const copy = JSON.parse(JSON.stringify(card));
+        copy.id = 'card-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 7);
+        copy.title = card.title + ' (copy)';
+        const idx = wf.items.findIndex((c) => c.id === id);
+        wf.items.splice(idx + 1, 0, copy);
+        wf.checks[copy.id] = copy.checklist.map(() => false);
+        persist();
+        selectCard(copy.id);
+        toast('Card duplicated.');
+      };
+
+      const newCard = () => {
+        if (draftDirty && draft && !window.confirm('Discard unsaved changes to the current card?')) return;
+        const blank = createBlankCard();
+        draft = blank;
+        draftDirty = true;
+        selId = blank.id;
+        activeStageTab = 'raw';
+        renderAll();
+        const titleInput = document.getElementById('adm-title');
+        if (titleInput) { titleInput.focus(); titleInput.select(); }
+        toast('New card drafted — fill in the fields and press Create card.');
+      };
+
+      const doReset = () => {
+        if (!window.confirm('Reset to the 10 default cards? All custom cards and edits in this browser will be replaced.')) return;
+        wf = resetWorkflow();
+        selId = wf.selId;
+        startDraft(selectedCard());
+        search = ''; stageFilter = '';
+        document.getElementById('adm-search').value = '';
+        document.getElementById('adm-stage-filter').value = '';
+        renderAll();
+        toast('Restored the 10 default cards.');
+      };
+
+      const doExport = () => {
+        const blob = new Blob([exportWorkflowJSON(wf)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'daybrief-workflow-cards.json';
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        toast('Exported workflow JSON.');
+      };
+
+      const doImportFile = (file) => {
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const result = importWorkflowJSON(String(reader.result));
+          if (!result.ok) { toast('Import failed: ' + result.error, true); return; }
+          wf = result.wf;
+          selId = wf.selId || (wf.items[0] ? wf.items[0].id : null);
+          wf.selId = selId;
+          startDraft(selectedCard());
+          persist();
+          renderAll();
+          toast('Imported ' + wf.items.length + ' cards.');
+        };
+        reader.onerror = () => toast('Import failed: could not read the file.', true);
+        reader.readAsText(file);
+      };
+
+      document.addEventListener('click', (e) => {
+        const t = e.target.closest('[data-adm]');
+        if (!t) return;
+        const act = t.getAttribute('data-adm');
+        const id = t.getAttribute('data-id');
+        if (act === 'select') selectCard(id);
+        else if (act === 'new') newCard();
+        else if (act === 'up') moveCard(id, -1);
+        else if (act === 'down') moveCard(id, 1);
+        else if (act === 'duplicate') duplicateCard(id);
+        else if (act === 'delete') deleteCard(id);
+        else if (act === 'reset') doReset();
+        else if (act === 'export') doExport();
+        else if (act === 'import') document.getElementById('adm-import-file').click();
+        else if (act === 'stage-tab') {
+          activeStageTab = t.getAttribute('data-stage');
+          document.querySelectorAll('.adm-stage-tab').forEach((b) => b.setAttribute('aria-selected', String(b.getAttribute('data-stage') === activeStageTab)));
+          STAGES.forEach((s) => { const p = document.getElementById('adm-panel-' + s.key); if (p) p.hidden = s.key !== activeStageTab; });
+        }
+        else if (act === 'save') { e.preventDefault(); saveDraft(); }
+      });
+
+      document.addEventListener('submit', (e) => {
+        if (e.target && e.target.id === 'adm-form') { e.preventDefault(); saveDraft(); }
+      });
+
+      document.addEventListener('input', (e) => {
+        const el = e.target;
+        if (!draft) return;
+        if (el.id === 'adm-search') { search = el.value; renderList(); return; }
+        if (el.hasAttribute('data-meta')) {
+          const field = el.getAttribute('data-meta');
+          if (field === 'checklist') draft.checklist = el.value.split('\n').map((s) => s.trim()).filter((s) => s.length);
+          else if (field === 'stage') { draft.stage = el.value; activeStageTab = el.value; renderEditor(); }
+          else draft[field] = el.value;
+          draftDirty = true;
+        } else if (el.hasAttribute('data-field')) {
+          const stage = el.getAttribute('data-stage');
+          const field = el.getAttribute('data-field');
+          if (draft.views[stage]) { draft.views[stage][field] = el.value; draftDirty = true; }
+        }
+      });
+
+      document.addEventListener('change', (e) => {
+        const el = e.target;
+        if (el.id === 'adm-stage-filter') { stageFilter = el.value; renderList(); }
+        else if (el.id === 'adm-import-file') { doImportFile(el.files && el.files[0]); el.value = ''; }
+        else if (el.hasAttribute('data-meta') && el.tagName === 'SELECT' && draft) {
+          const field = el.getAttribute('data-meta');
+          draft[field] = el.value;
+          draftDirty = true;
+          if (field === 'stage') { activeStageTab = el.value; renderEditor(); }
+        }
+      });
+
+      window.addEventListener('storage', (e) => {
+        if (e.key !== D.STORE_KEY) return;
+        wf = loadWorkflow();
+        if (!wf.items.some((c) => c.id === selId)) { selId = wf.selId || (wf.items[0] ? wf.items[0].id : null); startDraft(selectedCard()); }
+        renderList();
+        if (!draftDirty) renderEditor();
+        toast('Synced changes from another tab.');
+      });
+
+      const stageFilterSelect = document.getElementById('adm-stage-filter');
+      STAGES.forEach((s) => {
+        const opt = document.createElement('option');
+        opt.value = s.key;
+        opt.textContent = s.label;
+        stageFilterSelect.appendChild(opt);
+      });
+
+      startDraft(selectedCard());
+      renderAll();
+    })();
+  </script>
+</body>
+</html>

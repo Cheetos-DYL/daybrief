@@ -67,6 +67,55 @@
     .home-link:hover{text-decoration:underline;text-underline-offset:3px}
     .task-list{min-width:0}.task-row{display:grid;grid-template-columns:27px minmax(0,1fr);gap:10px;align-items:start;padding:12px 0;border-bottom:1px solid var(--line)}.task-row:last-child{border-bottom:0}.task-toggle{width:20px;height:20px;display:grid;place-items:center;border:1px solid #aeb9b9;border-radius:4px;background:#fff;color:#fff;font-size:13px;font-weight:700;padding:0}.task-toggle[aria-pressed="true"]{background:var(--green);border-color:var(--green)}.task-title{font-size:12px;font-weight:620;line-height:1.4}.task-row.completed .task-title{color:var(--muted);text-decoration:line-through}.task-meta{margin-top:4px;color:var(--muted);font-size:10px}.task-priority{color:var(--amber);font-weight:650}
     @media(max-width:780px){.topbar-leading{flex:1}.topbar-leading .crumb{display:none}.home-link{font-size:12px}.side-stack{gap:20px!important}}
+    #daybrief-workflow-demo{max-width:1260px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 60px}
+    .db-wf-section{margin-top:24px;padding:20px;border-radius:16px;background:#1b1411;color:#f6efe9;border:1px solid rgba(246,239,233,.14)}
+    .db-wf-header,.db-wf-controls,.db-wf-stepper{display:flex;flex-wrap:wrap;gap:8px}
+    .db-wf-header{justify-content:space-between;align-items:center;margin-bottom:14px}
+    .db-wf-eyebrow{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d7a98c}
+    .db-wf-title{margin:2px 0 0;font-size:20px}
+    .db-wf-disclaimer{font-size:12px;color:rgba(246,239,233,.80)}
+    .db-wf-card-state{font-size:12px;color:rgba(246,239,233,.76)}
+    .db-wf-btn,.db-wf-step{display:inline-flex;align-items:center;border:1px solid rgba(246,239,233,.24);background:#2b201b;color:#f6efe9;border-radius:999px;padding:6px 12px;font-size:12px;cursor:pointer;text-decoration:none;min-height:44px}
+    .db-wf-btn--primary,.db-wf-step--active{background:#d9825b;border-color:#d9825b;color:#16100d;font-weight:700}
+    .db-wf-btn[disabled]{opacity:.55;cursor:not-allowed}
+    .db-wf-grid{display:grid;grid-template-columns:minmax(220px,300px) minmax(0,1fr);gap:14px}
+    .db-wf-rail,.db-wf-board,.db-wf-inspector{padding:14px;border-radius:12px;background:#241b17;border:1px solid rgba(246,239,233,.12)}
+    .db-wf-rail{display:flex;flex-direction:column;gap:16px;min-width:0}
+    .db-wf-col{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .db-wf-rail-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .db-wf-rail-title{margin:0;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#d7a98c}
+    .db-wf-running{display:inline-flex;align-items:center;gap:6px;font-size:11px;color:#f3c4ad;white-space:nowrap}
+    .db-wf-dot{width:8px;height:8px;border-radius:50%;background:#d9825b;box-shadow:0 0 0 3px rgba(217,130,91,.22);animation:db-wf-pulse 2.4s ease-in-out infinite}
+    @keyframes db-wf-pulse{0%,100%{opacity:1}50%{opacity:.4}}
+    .db-wf-node,.db-wf-card{width:100%;text-align:left;padding:12px;border-radius:10px;background:#2c211c;color:#f6efe9;border:1px solid rgba(246,239,233,.16);cursor:pointer}
+    .db-wf-node{position:relative}
+    .db-wf-node+.db-wf-node::before{content:"";position:absolute;top:-16px;left:22px;width:2px;height:16px;background:rgba(217,130,91,.45)}
+    .db-wf-node+.db-wf-node::after{content:"";position:absolute;top:-12px;left:19px;width:8px;height:8px;border-radius:50%;background:#d9825b;border:2px solid #241b17;box-sizing:border-box}
+    .db-wf-node--active,.db-wf-card--selected{border-color:#d9825b}
+    .db-wf-pill{display:inline-block;margin-top:6px;font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(217,130,91,.22);color:#f3c4ad}
+    .db-wf-board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+    .db-wf-col-title,.db-wf-card-cat{margin:0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d7a98c}
+    .db-wf-card-title{margin:4px 0;font-size:14px;font-weight:600}
+    .db-wf-empty{font-size:12px;color:#c9beb6;padding:6px 2px}
+    .db-wf-empty-state{display:flex;flex-direction:column;gap:10px;align-items:flex-start;padding:18px;border-radius:12px;background:#241b17;border:1px dashed rgba(246,239,233,.24);font-size:13px;color:#c9beb6}
+    .db-wf-inspector{margin-top:14px;border-color:rgba(217,130,91,.45)}
+    .db-wf-inspector-title{margin:2px 0;font-size:16px}
+    .db-wf-preview{white-space:pre-wrap;margin:10px 0 0;padding:12px;border-radius:8px;background:#15100d;color:#f3eae4;font-size:13px;overflow-x:auto}
+    .db-wf-subhead{margin:12px 0 0;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d7a98c}
+    .db-wf-diff{margin:8px 0 0;padding:10px 12px;border-radius:8px;background:#15100d;border:1px solid rgba(246,239,233,.10);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12.5px;overflow-x:auto}
+    .db-wf-diff-line{white-space:pre-wrap;padding:1px 4px;border-radius:3px}
+    .db-wf-diff-add{color:#a9d8b0;background:rgba(122,196,138,.12)}
+    .db-wf-diff-del{color:#e5a49d;background:rgba(224,122,110,.12);text-decoration:line-through}
+    .db-wf-diff-same{color:rgba(246,239,233,.80)}
+    .db-wf-checklist{margin:12px 0 0;padding:8px 12px 10px;border-radius:10px;background:#2c211c;border:1px solid rgba(246,239,233,.14)}
+    .db-wf-checklist legend{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#d7a98c;padding:0 4px}
+    .db-wf-check-count{color:#f3c4ad;font-weight:700}
+    .db-wf-check{display:flex;gap:10px;align-items:center;min-height:44px;font-size:13px;padding:6px 0;cursor:pointer;color:#f6efe9}
+    .db-wf-check input{accent-color:#d9825b;width:18px;height:18px;margin:0;flex:none}
+    @media (max-width:1100px){.db-wf-board{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media (max-width:820px){.db-wf-grid,.db-wf-board{grid-template-columns:1fr}}
+    @media (max-width:780px){#daybrief-workflow-demo{padding:0 17px 40px}}
+    @media (prefers-reduced-motion:reduce){.db-wf-dot{animation:none}}
   </style>
 </head>
 <body>
@@ -89,6 +138,7 @@
     <div class="main">
       <header class="topbar"><div class="topbar-leading"><a class="home-link" href="../" aria-label="Back to Daybrief introduction">← <span>Home</span></a><div class="crumb" id="top-crumb">Workspace <span aria-hidden="true">/</span> Today</div></div><div class="top-actions"><span class="demo-pill"><span class="demo-dot"></span>Demo data</span><button class="connect-button" data-action="connect">Connect Google</button></div></header>
       <main class="content" id="screen" tabindex="-1"></main>
+      <div id="daybrief-workflow-demo"></div>
     </div>
     <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation">
       <button class="nav-button active" data-page="today"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M8 2.8v3.4M16 2.8v3.4M3.5 9.5h17M8 13h3m-3 3h7"/></svg>Today</button>
@@ -100,6 +150,7 @@
   </div>
   <div id="overlay-root"></div>
   <div id="toast-root" aria-live="polite" aria-atomic="true"></div>
+  <script src="./workflow-data.js"></script>
   <script>
     'use strict';
     const STORE_KEY = 'daybrief-demo-v1';
@@ -131,9 +182,12 @@
       ], drafts:[], briefs:['m1']
     });
     function loadState(){
-      try{const value=JSON.parse(localStorage.getItem(STORE_KEY));if(value&&Array.isArray(value.events)&&Array.isArray(value.emails)&&Array.isArray(value.drafts)){const defaults=seed();return {...defaults,...value,tasks:Array.isArray(value.tasks)?value.tasks:defaults.tasks,expenses:Array.isArray(value.expenses)?value.expenses:defaults.expenses};}}
+      const defaults=seed();let value=null;
+      try{value=JSON.parse(localStorage.getItem(STORE_KEY));}
       catch(e){console.warn('Using fresh demo data; saved browser data could not be read.',e);}
-      return seed();
+      if(value&&Array.isArray(value.events)&&Array.isArray(value.emails)&&Array.isArray(value.drafts)){return {...defaults,...value,tasks:Array.isArray(value.tasks)?value.tasks:defaults.tasks,expenses:Array.isArray(value.expenses)?value.expenses:defaults.expenses};}
+      if(value&&value.workflowDemo)defaults.workflowDemo=value.workflowDemo;
+      return defaults;
     }
     let state=loadState();
     function save(){try{localStorage.setItem(STORE_KEY,JSON.stringify(state));return true;}catch(e){toast('Browser storage is unavailable; changes may not persist.');return false;}}
@@ -208,6 +262,7 @@
       const unread=document.getElementById('unread-count');if(unread)unread.textContent=unreadCount();
       const screen=document.getElementById('screen');
       screen.innerHTML=state.view==='schedule'?renderSchedule():state.view==='inbox'?renderInbox():state.view==='briefings'?renderBriefings():state.view==='expenses'?renderExpenses():renderToday();
+      const wfHost=document.getElementById('daybrief-workflow-demo');if(wfHost)wfHost.hidden=state.view!=='today';
       const search=document.getElementById('inbox-search');if(search){search.addEventListener('input',()=>{state.search=search.value;const start=search.selectionStart;render();const next=document.getElementById('inbox-search');next.focus();next.setSelectionRange(start,start);});}
     }
     function toast(message){const root=document.getElementById('toast-root');root.innerHTML=`<div class="toast" role="status">${escapeHTML(message)}</div>`;clearTimeout(toast.timer);toast.timer=setTimeout(()=>root.innerHTML='',2800);}
@@ -275,6 +330,122 @@
       }
     });
     render();
+    /* Workflow demo — consumes the shared app/workflow-data.js module (window.DaybriefWorkflowData). */
+    (() => {
+      const D = window.DaybriefWorkflowData;
+      const host = document.getElementById("daybrief-workflow-demo");
+      if (!D || !host) return;
+      const { STAGES, FLOW_NODES, escapeHTML, loadWorkflow, saveWorkflow, resetWorkflow } = D;
+      const stageMap = Object.fromEntries(STAGES.map((s) => [s.key, s]));
+      const stageIndex = Object.fromEntries(STAGES.map((s, i) => [s.key, i]));
+      const nodeIds = new Set(FLOW_NODES.map((n) => n.id));
+
+      let wf = loadWorkflow();
+      state.workflowDemo = wf;
+
+      const persist = () => {
+        const ok = saveWorkflow(wf);
+        state.workflowDemo = wf;
+        if (!ok) toast("Browser storage is unavailable; changes may not persist.");
+      };
+
+      const diffLines = (prevTxt, nextTxt) => {
+        const A = prevTxt.split("\n"), B = nextTxt.split("\n");
+        const m = A.length, n = B.length;
+        const dp = Array.from({ length: m + 1 }, () => new Array(n + 1).fill(0));
+        for (let i = m - 1; i >= 0; i--) for (let j = n - 1; j >= 0; j--) dp[i][j] = A[i] === B[j] ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+        const out = []; let i = 0, j = 0;
+        while (i < m && j < n) {
+          if (A[i] === B[j]) { out.push({ t: "same", s: B[j] }); i++; j++; }
+          else if (dp[i + 1][j] >= dp[i][j + 1]) { out.push({ t: "del", s: A[i] }); i++; }
+          else { out.push({ t: "add", s: B[j] }); j++; }
+        }
+        while (i < m) { out.push({ t: "del", s: A[i++] }); }
+        while (j < n) { out.push({ t: "add", s: B[j++] }); }
+        return out;
+      };
+
+      const visibleItems = () => (wf.flowId ? wf.items.filter((i) => i.flowId === wf.flowId) : wf.items);
+
+      const render = () => {
+        const active = document.activeElement;
+        const focusKey = active && host.contains(active) && active.getAttribute && active.getAttribute("data-wf") ? {
+          wf: active.getAttribute("data-wf"), id: active.getAttribute("data-id"), stage: active.getAttribute("data-stage"), idx: active.getAttribute("data-idx")
+        } : null;
+        const vis = visibleItems();
+        if (wf.flowId && vis.length && !vis.some((i) => i.id === wf.selId)) wf.selId = vis[0].id;
+        const sel = vis.find((i) => i.id === wf.selId) || wf.items.find((i) => i.id === wf.selId) || wf.items[0] || null;
+
+        const controls = `<div class="db-wf-controls"><button type="button" class="db-wf-btn ${wf.flowId ? "db-wf-btn--primary" : ""}" data-wf="filter" ${sel ? "" : "disabled"}>${wf.flowId ? "Show all items" : "Filter flow"}</button><a class="db-wf-btn" href="./admin.html">Manage cards</a><button type="button" class="db-wf-btn" data-wf="reset">Reset demo</button></div>`;
+        const header = `<div class="db-wf-header"><div><p class="db-wf-eyebrow">Interactive Demo</p><h2 class="db-wf-title">How a day's work moves</h2><div class="db-wf-disclaimer">Local sample data only — no real Gmail, Calendar, AI, or Concur integration. Nothing is sent or synced.</div></div>${controls}</div>`;
+
+        if (!wf.items.length) {
+          host.innerHTML = `<section class="db-wf-section" aria-label="Workflow demo">${header}<div class="db-wf-empty-state"><strong>No workflow cards yet.</strong><span>Create cards in the admin page, or restore the 10 executive demo defaults.</span><div class="db-wf-controls"><a class="db-wf-btn db-wf-btn--primary" href="./admin.html">Manage cards</a><button type="button" class="db-wf-btn" data-wf="reset">Reset demo</button></div></div></section>`;
+          return;
+        }
+        if (!sel) { wf.selId = wf.items[0].id; return render(); }
+
+        const v = sel.views[sel.stage] || sel.views.raw;
+        const idx = stageIndex[sel.stage];
+        const prev = idx > 0 ? sel.views[STAGES[idx - 1].key] : null;
+        const diff = prev ? diffLines(prev.txt, v.txt) : null;
+        const checks = wf.checks[sel.id] || sel.checklist.map(() => false);
+        const doneCount = checks.filter((c) => c === true).length;
+        const complete = sel.stage === "action_flow";
+
+        host.innerHTML = `<section class="db-wf-section" aria-label="Workflow demo">${header}<div class="db-wf-grid"><div class="db-wf-rail" role="group" aria-label="Operations workflow"><div class="db-wf-rail-head"><h3 class="db-wf-rail-title">Operations workflow</h3><span class="db-wf-running"><span class="db-wf-dot" aria-hidden="true"></span>Running</span></div>${FLOW_NODES.map((n) => `<button type="button" class="db-wf-node ${wf.flowId === n.id ? "db-wf-node--active" : ""}" data-wf="flow" data-id="${escapeHTML(n.id)}" aria-pressed="${wf.flowId === n.id}"><strong>${escapeHTML(n.title)}</strong><div class="db-wf-card-state">${escapeHTML(n.meta)}</div><span class="db-wf-pill">${escapeHTML(n.badge)}</span></button>`).join("")}</div><div class="db-wf-board">${STAGES.map((s) => `<div class="db-wf-col"><h3 class="db-wf-col-title">${escapeHTML(s.colTitle)}</h3>${vis.filter((i) => stageMap[i.stage].col === s.col).map((i) => `<button type="button" class="db-wf-card ${i.id === sel.id ? "db-wf-card--selected" : ""}" data-wf="card" data-id="${escapeHTML(i.id)}" aria-pressed="${i.id === sel.id}"><div class="db-wf-card-cat">${escapeHTML(i.cat)}</div><div class="db-wf-card-title">${escapeHTML(i.title)}</div><div class="db-wf-card-state">${escapeHTML(stageMap[i.stage].label)}</div></button>`).join("") || '<div class="db-wf-empty">No items in this stage.</div>'}</div>`).join("")}</div></div><div class="db-wf-inspector"><div class="db-wf-header"><div><div class="db-wf-card-cat">${escapeHTML(sel.cat)}</div><h3 class="db-wf-inspector-title">${escapeHTML(sel.title)}</h3></div><div class="db-wf-controls"><button type="button" class="db-wf-btn" data-wf="copy">Copy output</button><button type="button" class="db-wf-btn db-wf-btn--primary" data-wf="complete" ${complete ? 'disabled aria-disabled="true"' : ""}>${complete ? "Action Flow Complete" : "Complete Action Flow"}</button></div></div><div class="db-wf-stepper" role="group" aria-label="Workflow stages">${STAGES.map((s) => `<button type="button" class="db-wf-step ${sel.stage === s.key ? "db-wf-step--active" : ""}" data-wf="stage" data-stage="${s.key}" aria-pressed="${sel.stage === s.key}">${escapeHTML(s.label)}</button>`).join("")}</div><div class="db-wf-card-state">${escapeHTML(v.who)} · ${escapeHTML(v.at)} — ${escapeHTML(v.sum)}</div><div class="db-wf-subhead">${prev ? `Change from ${escapeHTML(STAGES[idx - 1].label)}` : "First capture — no previous stage to compare."}</div>${diff ? `<div class="db-wf-diff" aria-label="Line changes from previous stage">${diff.map((d) => `<div class="db-wf-diff-line db-wf-diff-${d.t}">${d.t === "add" ? "+ " : d.t === "del" ? "− " : "  "}${escapeHTML(d.s)}</div>`).join("")}</div>` : ""}<pre class="db-wf-preview">${escapeHTML(v.txt)}</pre><fieldset class="db-wf-checklist"><legend>EA governance &amp; handoff checks <span class="db-wf-check-count">${doneCount}/${sel.checklist.length} verified</span></legend>${sel.checklist.map((c, k) => `<label class="db-wf-check"><input type="checkbox" data-wf="check" data-idx="${k}" ${checks[k] ? "checked" : ""}><span>${escapeHTML(c)}</span></label>`).join("")}</fieldset></div></section>`;
+
+        if (focusKey) {
+          const q = `[data-wf="${focusKey.wf}"]` + (focusKey.id ? `[data-id="${focusKey.id}"]` : "") + (focusKey.stage ? `[data-stage="${focusKey.stage}"]` : "") + (focusKey.idx != null ? `[data-idx="${focusKey.idx}"]` : "");
+          const el = host.querySelector(q);
+          if (el) el.focus({ preventScroll: true });
+        }
+      };
+
+      const copyOutput = async (sel) => {
+        const v = sel.views[sel.stage] || sel.views.raw;
+        const text = v.txt;
+        const done = () => toast("Output copied to clipboard (local demo text).");
+        const fail = () => toast("Copy failed — select the output text and copy manually.");
+        try {
+          if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(text); done(); return; }
+        } catch {}
+        try {
+          const ta = document.createElement("textarea");
+          ta.value = text; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+          document.body.appendChild(ta); ta.select();
+          const ok = document.execCommand("copy");
+          document.body.removeChild(ta);
+          if (ok) done(); else fail();
+        } catch { fail(); }
+      };
+
+      document.addEventListener("click", (e) => {
+        const t = e.target.closest("[data-wf]");
+        if (!t || !host.contains(t)) return;
+        const act = t.getAttribute("data-wf");
+        const sel = wf.items.find((i) => i.id === wf.selId) || wf.items[0];
+        if (act === "card") wf.selId = t.getAttribute("data-id");
+        else if (act === "stage") { const st = t.getAttribute("data-stage"); if (sel && stageMap[st]) sel.stage = st; }
+        else if (act === "complete") { if (sel) sel.stage = "action_flow"; }
+        else if (act === "flow") { const id = t.getAttribute("data-id"); wf.flowId = wf.flowId === id ? null : id; if (wf.flowId) { const first = wf.items.find((i) => i.flowId === wf.flowId); if (first) wf.selId = first.id; } }
+        else if (act === "filter") { if (sel) { wf.flowId = wf.flowId ? null : sel.flowId; if (wf.flowId) { const first = wf.items.find((i) => i.flowId === wf.flowId); if (first) wf.selId = first.id; } } }
+        else if (act === "check") { if (sel) { const k = Number(t.getAttribute("data-idx")); if (!Array.isArray(wf.checks[sel.id]) || wf.checks[sel.id].length !== sel.checklist.length) wf.checks[sel.id] = sel.checklist.map(() => false); const arr = wf.checks[sel.id]; if (Number.isInteger(k) && k >= 0 && k < arr.length) arr[k] = t.checked === true; } }
+        else if (act === "copy") { if (sel) copyOutput(sel); return; }
+        else if (act === "reset") { wf = resetWorkflow(); state.workflowDemo = wf; render(); return; }
+        persist(); render();
+      });
+
+      window.addEventListener("storage", (e) => {
+        if (e.key !== D.STORE_KEY) return;
+        wf = loadWorkflow();
+        state.workflowDemo = wf;
+        render();
+      });
+
+      render();
+      window.DaybriefWorkflowDemo = { mount: render, render };
+    })();
   </script>
 </body>
 </html>
