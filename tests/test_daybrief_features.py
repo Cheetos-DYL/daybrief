@@ -2,11 +2,17 @@ from pathlib import Path
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+LANDING = ROOT / "index.html"
 APP = ROOT / "app" / "index.html"
 DATA = ROOT / "app" / "workflow-data.js"
+WIDGET_JS = ROOT / "app" / "workflow-widget.js"
+WIDGET_CSS = ROOT / "app" / "workflow-widget.css"
 ADMIN = ROOT / "app" / "admin.html"
+LANDING_SOURCE = LANDING.read_text()
 SOURCE = APP.read_text()
 DATA_SOURCE = DATA.read_text()
+WIDGET_JS_SOURCE = WIDGET_JS.read_text()
+WIDGET_CSS_SOURCE = WIDGET_CSS.read_text()
 ADMIN_SOURCE = ADMIN.read_text()
 
 class DaybriefFeaturesTests(unittest.TestCase):
@@ -29,43 +35,56 @@ class DaybriefFeaturesTests(unittest.TestCase):
         self.assertEqual(missing, [], f"Missing workspace features: {missing}")
 
     def test_workflow_demo_markers_are_present(self):
-        missing = [required for required in (
+        missing_app = [required for required in (
             'id="daybrief-workflow-demo"',
+            'class="db-wf-host"',
+            '<link rel="stylesheet" href="./workflow-widget.css">',
             '<script src="./workflow-data.js"></script>',
-            "How a day's work moves",
-            "Operations workflow",
-            "Local sample data only",
-            "no real Gmail, Calendar, AI, or Concur integration",
-            "window.DaybriefWorkflowData",
-            "loadWorkflow",
-            "saveWorkflow",
-            "resetWorkflow",
-            'data-wf="stage"',
-            'data-wf="complete"',
-            'data-wf="copy"',
-            'data-wf="reset"',
-            'data-wf="filter"',
-            "Complete Action Flow",
-            "Action Flow Complete",
-            'aria-disabled="true"',
-            "EA governance &amp; handoff checks",
-            "verified",
-            "Reset demo",
-            "Copy output",
-            "Manage cards",
-            'href="./admin.html"',
-            'wfHost.hidden=state.view!==\'today\'',
-            'max-width:1260px;margin:0 auto;padding:0 clamp(20px,4vw,56px) 60px',
-            'padding:0 17px 40px',
-            'window.addEventListener("storage"',
+            '<script src="./workflow-widget.js"></script>',
+            "DaybriefWorkflowWidget.mount",
+            "mode: 'interactive'",
+            "autoPlay: false",
+            "syncVisibility",
+            "controller?.setVisible?.(visible)",
+            "host.hidden = !visible",
             "state.workflowDemo = wf",
             "defaults.workflowDemo=value.workflowDemo",
+            "manageUrl: './admin.html'",
+        ) if required not in SOURCE]
+        self.assertEqual(missing_app, [], f"Missing app workflow mount features: {missing_app}")
+
+        missing_widget_css = [required for required in (
+            ".db-wf-card--flying",
+            ".db-wf-card-work",
+            ".db-wf-rail-beam",
+            ".db-wf-card-progress-fill",
+            ".db-wf-work-quote",
+            "prefers-reduced-motion",
+        ) if required not in WIDGET_CSS_SOURCE]
+        self.assertEqual(missing_widget_css, [], f"Missing workflow widget CSS features: {missing_widget_css}")
+
+        missing_widget_js = [required for required in (
+            "DaybriefWorkflowWidget",
+            "getBoundingClientRect",
+            "requestAnimationFrame",
             "diffLines",
             "navigator.clipboard",
-            "document.execCommand",
-            "No workflow cards yet.",
-        ) if required not in SOURCE]
-        self.assertEqual(missing, [], f"Missing workflow demo features: {missing}")
+            "execCommand",
+            "escapeHTML",
+            '"showcase"',
+            '"interactive"',
+        ) if required not in WIDGET_JS_SOURCE]
+        self.assertEqual(missing_widget_js, [], f"Missing workflow widget JS features: {missing_widget_js}")
+
+        missing_landing = [required for required in (
+            '<link rel="stylesheet" href="./app/workflow-widget.css">',
+            '<script src="./app/workflow-data.js"></script>',
+            '<script src="./app/workflow-widget.js"></script>',
+            'id="daybrief-landing-workflow"',
+            'mode: "showcase"',
+            "autoPlay: true",
+        ) if required not in LANDING_SOURCE]
+        self.assertEqual(missing_landing, [], f"Missing landing showcase features: {missing_landing}")
 
     def test_shared_workflow_data_module_is_complete(self):
         missing = [required for required in (
